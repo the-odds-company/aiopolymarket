@@ -1,4 +1,4 @@
-from polymarket import GammaClient
+from aiopolymarket import GammaClient
 import asyncio
 
 
