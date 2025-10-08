@@ -1,0 +1,10 @@
+[project]
+name = "aiopolymarket"
+version = "0.0.1"
+description = "An asyncio-native, well typed, high coverage python library for Polymarket's Gamma API and Data API."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.13.0",
+    "pydantic>=2.12.0",
+]
