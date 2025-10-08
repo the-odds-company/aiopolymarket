@@ -1,6 +1,6 @@
 import asyncio
 
-from polymarket import GammaClient
+from aiopolymarket import GammaClient
 
 
 async def basic_example():
@@ -116,7 +116,7 @@ async def error_handling_example():
     """Example: demonstrate error handling."""
     print("\n=== Error Handling Example ===\n")
 
-    from polymarket import MarketNotFoundError
+    from aiopolymarket import MarketNotFoundError
 
     async with GammaClient() as client:
         try:

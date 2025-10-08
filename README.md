@@ -28,7 +28,7 @@ pip install -r requirements.txt
 
 ```python
 import asyncio
-from polymarket import GammaClient
+from aiopolymarket import GammaClient
 
 async def main():
     # Use as a context manager for automatic cleanup
@@ -53,7 +53,7 @@ asyncio.run(main())
 
 ```python
 import asyncio
-from polymarket import DataClient
+from aiopolymarket import DataClient
 
 async def main():
     async with DataClient() as client:
@@ -242,7 +242,7 @@ async with GammaClient() as client:
 ### Error Handling
 
 ```python
-from polymarket import (
+from aiopolymarket import (
     GammaClient,
     MarketNotFoundError,
     RateLimitError,

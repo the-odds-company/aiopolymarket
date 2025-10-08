@@ -7,7 +7,7 @@ and DataClient (for trading/position data).
 
 import asyncio
 
-from polymarket import DataClient, GammaClient
+from aiopolymarket import DataClient, GammaClient
 
 
 async def gamma_client_examples():
@@ -97,7 +97,9 @@ async def data_client_examples():
     async with DataClient() as client:
         # Note: These are example addresses - replace with real ones
         example_user = "0x0000000000000000000000000000000000000000"
-        example_market = "0xe3b423dfad8c22ff75c9899c4e8176f628cf4ad4caa00481764d320e7415f7a9"
+        example_market = (
+            "0xe3b423dfad8c22ff75c9899c4e8176f628cf4ad4caa00481764d320e7415f7a9"
+        )
 
         # 1. Get user positions
         print("1. Get user positions:")
@@ -117,9 +119,7 @@ async def data_client_examples():
         print("\n2. Get user trades:")
         print(f"   Would fetch trades for: {example_user[:10]}...")
         try:
-            trades = await client.get_trades(
-                user=example_user, side="BUY", limit=10
-            )
+            trades = await client.get_trades(user=example_user, side="BUY", limit=10)
             print(f"   Found {len(trades)} trades")
             for trade in trades[:3]:
                 print(f"   - {trade.side} {trade.size} @ {trade.price}")
@@ -170,9 +170,7 @@ async def combined_example():
     async with GammaClient() as gamma, DataClient() as data:
         # Get top markets
         print("\n1. Finding top markets by volume...")
-        markets = await gamma.get_markets(
-            active=True, order="volume", limit=5
-        )
+        markets = await gamma.get_markets(active=True, order="volume", limit=5)
 
         print(f"\nTop {len(markets)} markets:")
         for i, market in enumerate(markets, 1):
@@ -184,9 +182,7 @@ async def combined_example():
 
             # Get holders for this market
             try:
-                holders = await data.get_holders(
-                    market=market.condition_id, limit=3
-                )
+                holders = await data.get_holders(market=market.condition_id, limit=3)
                 print(f"   Top holders: {len(holders)}")
             except Exception:
                 print("   (Holder data not available)")
