@@ -19,7 +19,7 @@ Supports both:
 ## Installation
 
 ```bash
-pip install -r requirements.txt
+uv add aiopolymarket
 ```
 
 ## Quick Start
