@@ -21,7 +21,9 @@ Supports both:
 ```bash
 uv add aiopolymarket
 ```
-
+```bash
+pip install aiopolymarket
+```
 ## Quick Start
 
 ### GammaClient - Market Data
