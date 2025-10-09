@@ -10,7 +10,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field, field_validator, ConfigDict
 
-from .enums import MarketType, SortBy
+from .enums import MarketType, OrderSide, OrderType, SignatureType, SortBy
 
 
 class Tag(BaseModel):
@@ -476,6 +476,153 @@ class Event(BaseModel):
                 except ValueError:
                     continue
         return None
+
+
+# CLOB API Models
+
+
+class OrderBookLevel(BaseModel):
+    """Single level in an order book."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    price: str
+    size: str
+
+
+class OrderBook(BaseModel):
+    """Order book for a market/token."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    market: str
+    asset_id: str = Field(alias="asset_id")
+    bids: list[OrderBookLevel] = Field(default_factory=list)
+    asks: list[OrderBookLevel] = Field(default_factory=list)
+    timestamp: int | None = None
+    hash: str | None = None
+
+
+class SimplifiedMarket(BaseModel):
+    """Simplified market data from CLOB API."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    condition_id: str = Field(alias="condition_id")
+    question: str
+    end_date_iso: str | None = Field(None, alias="end_date_iso")
+    game_start_time: str | None = Field(None, alias="game_start_time")
+    tokens: list[dict[str, Any]] = Field(default_factory=list)
+    minimum_order_size: float | None = Field(None, alias="minimum_order_size")
+    minimum_tick_size: float | None = Field(None, alias="minimum_tick_size")
+    description: str | None = None
+    category: str | None = None
+    market_slug: str | None = Field(None, alias="market_slug")
+    min_incentive_size: float | None = Field(None, alias="min_incentive_size")
+    max_incentive_spread: float | None = Field(None, alias="max_incentive_spread")
+    active: bool | None = None
+    closed: bool | None = None
+    seconds_delay: int | None = Field(None, alias="seconds_delay")
+    icon: str | None = None
+    competitive: float | None = None
+    accepting_orders: bool | None = Field(None, alias="accepting_orders")
+    neg_risk: bool | None = Field(None, alias="neg_risk")
+    neg_risk_market_id: str | None = Field(None, alias="neg_risk_market_id")
+    neg_risk_request_id: str | None = Field(None, alias="neg_risk_request_id")
+
+
+class CLOBOrder(BaseModel):
+    """CLOB order model."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    order_id: str = Field(alias="id")
+    market: str | None = None
+    asset_id: str | None = Field(None, alias="asset_id")
+    owner: str
+    price: str
+    size: str
+    side: OrderSide
+    order_type: OrderType = Field(alias="type")
+    expiration: int
+    nonce: int
+    signature: str
+    signature_type: SignatureType | None = Field(None, alias="signature_type")
+    created_at: datetime | None = Field(None, alias="created_at")
+
+    @field_validator("created_at", mode="before")
+    @classmethod
+    def parse_datetime(cls, v: Any) -> datetime | None:
+        """Parse datetime from various formats."""
+        if v is None or v == "":
+            return None
+        if isinstance(v, datetime):
+            return v
+        if isinstance(v, str):
+            for fmt in [
+                "%Y-%m-%dT%H:%M:%S.%fZ",
+                "%Y-%m-%dT%H:%M:%SZ",
+                "%Y-%m-%d %H:%M:%S.%f%z",
+                "%Y-%m-%d %H:%M:%S%z",
+            ]:
+                try:
+                    return datetime.strptime(
+                        v.replace("+00", ""), fmt.replace("%z", "")
+                    )
+                except ValueError:
+                    continue
+        return None
+
+
+class CLOBTrade(BaseModel):
+    """Trade from CLOB API."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: str
+    market: str
+    asset_id: str = Field(alias="asset_id")
+    side: OrderSide
+    size: str
+    price: str
+    fee_rate_bps: str | None = Field(None, alias="fee_rate_bps")
+    timestamp: int
+    maker_address: str | None = Field(None, alias="maker_address")
+    taker_address: str | None = Field(None, alias="taker_address")
+    order_id: str | None = Field(None, alias="order_id")
+    transaction_hash: str | None = Field(None, alias="transaction_hash")
+
+
+class ServerTime(BaseModel):
+    """Server time response."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    timestamp: int
+
+
+class MidpointResponse(BaseModel):
+    """Midpoint price response."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    mid: str | None = None
+
+
+class PriceResponse(BaseModel):
+    """Price response for a specific side."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    price: str | None = None
+
+
+class LastTradePrice(BaseModel):
+    """Last trade price response."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    price: str | None = None
 
 
 # Resolve forward references for circular dependencies
