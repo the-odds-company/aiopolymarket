@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/aiopolymarket/__init__.py
+src/aiopolymarket/client.py
+src/aiopolymarket.egg-info/PKG-INFO
+src/aiopolymarket.egg-info/SOURCES.txt
+src/aiopolymarket.egg-info/dependency_links.txt
+src/aiopolymarket.egg-info/requires.txt
+src/aiopolymarket.egg-info/top_level.txt
+src/aiopolymarket/models/__init__.py
+src/aiopolymarket/models/clob.py
+src/aiopolymarket/models/gamma.py
+src/aiopolymarket/resources/__init__.py
+src/aiopolymarket/resources/clob.py
+src/aiopolymarket/resources/gamma.py
